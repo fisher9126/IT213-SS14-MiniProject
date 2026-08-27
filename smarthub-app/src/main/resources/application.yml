@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: smarthub-app
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://aws-0-ap-northeast-2.pooler.supabase.com:6543/postgres?prepareThreshold=0
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+  ai:
+    model:
+      chat: openai
+      embedding: transformers
+    openai:
+      api-key: ${OPENROUTER_API_KEY}
+      base-url: "https://openrouter.ai/api"
+      chat:
+        options:
+          model: "openai/gpt-4o-mini"
+          temperature: 0.2
+    embedding:
+      transformer:
+        tokenizer:
+          options:
+            padding: true
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        table-name: vector_store
+        dimensions: 384
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+    mcp:
+      client:
+        enabled: true
+        name: smarthub-client
+        type: SYNC
+        request-timeout: 30s
+        stdio:
+          connections:
+            logistics:
+              command: java
+              args:
+                - -jar
+                - /Users/cachiu/Desktop/smarthub/smarthub-mcp-server/target/smarthub-mcp-server-1.0.0.jar
+    chat:
+      client:
+        observations:
+          log-prompt: true
+      observations:
+        log-prompt: true
+        log-completion: true
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${LANGFUSE_OTLP_ENDPOINT:https://cloud.langfuse.com/api/public/otel/v1/traces}
+      headers:
+        Authorization: ${LANGFUSE_AUTH_HEADER:}
+
+logging:
+  level:
+    org.springframework.ai: INFO

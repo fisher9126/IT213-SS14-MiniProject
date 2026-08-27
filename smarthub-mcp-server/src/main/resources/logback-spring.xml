@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Cách ly luồng Stdio (RQ-03): Toàn bộ log được đẩy sang STDERR (System.err)
+  để giữ STDOUT hoàn toàn sạch cho gói tin JSON-RPC của MCP. Ghi log ra STDOUT
+  sẽ làm hỏng đường truyền và khiến client parse JSON thất bại.
+-->
+<configuration>
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="STDERR"/>
+    </root>
+</configuration>

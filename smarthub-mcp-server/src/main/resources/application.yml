@@ -1,0 +1,19 @@
+spring:
+  main:
+    web-application-type: none    # MCP Server chạy dạng tiến trình, không mở cổng web
+    banner-mode: "off"            # Tắt banner để không làm bẩn STDOUT (Stdio Pollution)
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://aws-0-ap-northeast-2.pooler.supabase.com:6543/postgres
+    username: postgres.daoembeadvqdbeuommiz
+    password: Huyhuy9126@@@@@
+
+  ai:
+    mcp:
+      server:
+        enabled: true
+        stdio: true               # Giao tiếp qua Stdio Transport (JSON-RPC trên STDOUT)
+        name: logistics-mcp-server
+        version: 1.0.0
+        type: SYNC
